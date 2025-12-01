@@ -1,0 +1,3 @@
+htkis.local=2.0.0.1
+router.local=2.0.0.1
+htkis.com=2.0.0.1

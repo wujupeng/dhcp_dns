@@ -1,0 +1,6 @@
+pool_start=2.0.0.2
+pool_end=2.0.0.20
+subnet=255.255.255.0
+gateway=2.0.0.1
+dns=2.0.0.1
+lease=360000

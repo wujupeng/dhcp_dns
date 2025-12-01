@@ -1,0 +1,30 @@
+# C/C++
+*.obj
+*.exe
+*.dll
+*.pdb
+*.lib
+*.iso
+build/
+cmake-build-debug/
+build_log.txt
+
+# .NET / C#
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# VS Code
+.vscode/
+
+# OS generated
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+# Release builds
+release/
