@@ -86,6 +86,18 @@ public partial class Form1 : Form
 
     private void SetupProfessionalUI()
     {
+        try
+        {
+            using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("HtkisServerGUI.app1.ico"))
+            {
+                if (stream != null)
+                {
+                    this.Icon = new Icon(stream);
+                }
+            }
+        }
+        catch { /* Ignore icon load failure */ }
+
         this.Text = "HTKIS DHCP & DNS Server Manager v1.1 (Codename 009)";
         this.Size = new Size(800, 600);
         this.FormBorderStyle = FormBorderStyle.FixedSingle;

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -14,5 +14,6 @@
     <EmbeddedResource Include="htkis_server.exe" />
     <EmbeddedResource Include="dhcp_config.txt" />
     <EmbeddedResource Include="dns_records.txt" />
+    <EmbeddedResource Include="app1.ico" />
   </ItemGroup>
 </Project>
