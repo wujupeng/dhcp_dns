@@ -7,6 +7,7 @@ using System.Linq;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Windows.Forms;
+using System.Reflection;
 
 namespace HtkisServerGUI;
 
@@ -40,15 +41,52 @@ public partial class Form1 : Form
     public Form1()
     {
         InitializeComponent();
+        ExtractEmbeddedResources(); // Extract dependencies on startup
         SetupProfessionalUI();
         LoadInterfaces();
         LoadDHCPConfig();
         LoadDNSRecords();
     }
 
+    private void ExtractEmbeddedResources()
+    {
+        try
+        {
+            string[] resources = { "htkis_server.exe", "dhcp_config.txt", "dns_records.txt" };
+            var assembly = Assembly.GetExecutingAssembly();
+            string appDir = AppDomain.CurrentDomain.BaseDirectory;
+
+            foreach (string resource in resources)
+            {
+                string resourceName = "HtkisServerGUI." + resource;
+                string targetPath = Path.Combine(appDir, resource);
+
+                // Only extract exe if missing, but config files should be extracted if missing
+                // If you want to force update exe on new version, you can check version or always overwrite exe
+                if (!File.Exists(targetPath) || resource.EndsWith(".exe")) 
+                {
+                    using (Stream stream = assembly.GetManifestResourceStream(resourceName))
+                    {
+                        if (stream != null)
+                        {
+                            using (FileStream fileStream = new FileStream(targetPath, FileMode.Create, FileAccess.Write))
+                            {
+                                stream.CopyTo(fileStream);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Failed to extract embedded resources: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
     private void SetupProfessionalUI()
     {
-        this.Text = "HTKIS DHCP & DNS Server Manager v1.0 (Codename 009)";
+        this.Text = "HTKIS DHCP & DNS Server Manager v1.1 (Codename 009)";
         this.Size = new Size(800, 600);
         this.FormBorderStyle = FormBorderStyle.FixedSingle;
         this.MaximizeBox = false;

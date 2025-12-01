@@ -6,6 +6,13 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>app1.ico</ApplicationIcon>
+    <Version>1.1.0</Version>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="htkis_server.exe" />
+    <EmbeddedResource Include="dhcp_config.txt" />
+    <EmbeddedResource Include="dns_records.txt" />
+  </ItemGroup>
 </Project>

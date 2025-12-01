@@ -28,3 +28,6 @@ Thumbs.db
 
 # Release builds
 release/
+installer/
+portable_dist/
+portable_dist_v1.1/
