@@ -29,5 +29,6 @@ Thumbs.db
 # Release builds
 release/
 installer/
+Release_v*/
 portable_dist/
 portable_dist_v1.1/

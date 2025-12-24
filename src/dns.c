@@ -180,7 +180,7 @@ void dns_handle_packet(SOCKET sock, struct sockaddr_in* client_addr, char* buffe
     // If client wanted recursion, we say we can (RA=1) or not. 
     // For this simple server, we might just mirror it or set RA=1 if we supported it.
     // But typically RA=1 means "I can do recursive lookups".
-    resp_flags = SET_RA(resp_flags); 
+    // resp_flags = SET_RA(resp_flags); // Recursion not supported 
     
     // Lookup
     const char* answer_ip = NULL;

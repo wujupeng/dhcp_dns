@@ -2,7 +2,7 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 
 #define MyAppName "HTKIS DHCP & DNS Server Manager"
-#define MyAppVersion "1.1"
+#define MyAppVersion "1.3"
 #define MyAppPublisher "HTKIS"
 #define MyAppURL "https://github.com/wujupeng/dhcp_dns"
 #define MyAppExeName "HtkisServerGUI.exe"
@@ -35,7 +35,7 @@ DisableProgramGroupPage=yes
 ; Uncomment the following line to run in non administrative install mode (install for current user only.)
 ;PrivilegesRequired=lowest
 OutputDir=installer
-OutputBaseFilename=HTKIS_DHCP_DNS_Server_Setup_v1.1
+OutputBaseFilename=HTKIS_DHCP_DNS_Server_Setup_v1.3
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
@@ -50,19 +50,19 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 ; Main executable
-Source: "release\HtkisServerGUI.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Release_v1.3\HtkisServerGUI.exe"; DestDir: "{app}"; Flags: ignoreversion
 ; Backend executable
-Source: "release\htkis_server.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Release_v1.3\htkis_server.exe"; DestDir: "{app}"; Flags: ignoreversion
 ; Configuration files
-Source: "release\dhcp_config.txt"; DestDir: "{app}"; Flags: ignoreversion
-Source: "release\dns_records.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Release_v1.3\dhcp_config.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Release_v1.3\dns_records.txt"; DestDir: "{app}"; Flags: ignoreversion
 ; Documentation and other files
-Source: "release\README.md"; DestDir: "{app}"; Flags: ignoreversion
-Source: "release\docs\*"; DestDir: "{app}\docs"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "Release_v1.3\README.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Release_v1.3\docs\*"; DestDir: "{app}\docs"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; Dependencies (DLLs and JSONs from release folder)
-Source: "release\*.dll"; DestDir: "{app}"; Flags: ignoreversion
-Source: "release\*.json"; DestDir: "{app}"; Flags: ignoreversion
-Source: "release\*.pdb"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Release_v1.3\*.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Release_v1.3\*.json"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Release_v1.3\*.pdb"; DestDir: "{app}"; Flags: ignoreversion
 
 [Registry]
 Root: HKA; Subkey: "Software\Classes\{#MyAppAssocExt}\OpenWithProgids"; ValueType: string; ValueName: "{#MyAppAssocKey}"; ValueData: ""; Flags: uninsdeletevalue

@@ -38,6 +38,10 @@ public partial class Form1 : Form
     private Button btnSaveDNS;
     private Button btnReloadDNS;
 
+    // System Tray
+    private NotifyIcon trayIcon;
+    private ContextMenuStrip trayMenu;
+
     public Form1()
     {
         InitializeComponent();
@@ -54,7 +58,9 @@ public partial class Form1 : Form
         {
             string[] resources = { "htkis_server.exe", "dhcp_config.txt", "dns_records.txt" };
             var assembly = Assembly.GetExecutingAssembly();
-            string appDir = AppDomain.CurrentDomain.BaseDirectory;
+            // Use LocalApplicationData to avoid permission issues in Program Files
+            string appDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HtkisServerManager");
+            if (!Directory.Exists(appDir)) Directory.CreateDirectory(appDir);
 
             foreach (string resource in resources)
             {
@@ -98,13 +104,25 @@ public partial class Form1 : Form
         }
         catch { /* Ignore icon load failure */ }
 
-        this.Text = "HTKIS DHCP & DNS Server Manager v1.1 (Codename 009)";
+        this.Text = "HTKIS DHCP & DNS Server Manager v1.3 (Codename 011)";
         this.Size = new Size(800, 600);
         this.FormBorderStyle = FormBorderStyle.FixedSingle;
-        this.MaximizeBox = false;
+        this.MaximizeBox = true; // Allow minimize
         this.StartPosition = FormStartPosition.CenterScreen;
         
-        // Main Tab Control
+        // System Tray Init
+        trayMenu = new ContextMenuStrip();
+        trayMenu.Items.Add("Open", null, (s, e) => RestoreFromTray());
+        trayMenu.Items.Add("Exit", null, (s, e) => ExitApplication());
+
+        trayIcon = new NotifyIcon();
+        trayIcon.Text = "HTKIS Server Manager";
+        trayIcon.Icon = this.Icon;
+        trayIcon.ContextMenuStrip = trayMenu;
+        trayIcon.Visible = false;
+        trayIcon.DoubleClick += (s, e) => RestoreFromTray();
+
+        this.Resize += Form1_Resize;
         TabControl tabControl = new TabControl();
         tabControl.Dock = DockStyle.Fill;
         
@@ -199,11 +217,11 @@ public partial class Form1 : Form
         grpOptions.Controls.Add(txtGateway);
 
         grpOptions.Controls.Add(new Label { Text = "DNS Server:", Location = new Point(20, 60), AutoSize = true });
-        txtDNS = new TextBox { Location = new Point(100, 57), Width = 200 };
+        txtDNS = new TextBox { Location = new Point(130, 57), Width = 180 };
         grpOptions.Controls.Add(txtDNS);
 
         grpOptions.Controls.Add(new Label { Text = "Lease (sec):", Location = new Point(20, 90), AutoSize = true });
-        txtLease = new TextBox { Location = new Point(100, 87), Width = 200 };
+        txtLease = new TextBox { Location = new Point(130, 87), Width = 180 };
         grpOptions.Controls.Add(txtLease);
 
         btnSaveDHCP = new Button { Text = "Save Configuration", Location = new Point(20, 200), Size = new Size(150, 40) };
@@ -437,6 +455,10 @@ public partial class Form1 : Form
 
     private string FindServerExecutable()
     {
+        // Check AppData first (Deployed location)
+        string appDataPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HtkisServerManager", "htkis_server.exe");
+        if (File.Exists(appDataPath)) return appDataPath;
+
         string current = AppDomain.CurrentDomain.BaseDirectory;
         // Try searching up to 10 levels
         for (int i = 0; i < 10; i++)
@@ -458,8 +480,43 @@ public partial class Form1 : Form
         return null;
     }
 
+    private void Form1_Resize(object sender, EventArgs e)
+    {
+        if (this.WindowState == FormWindowState.Minimized)
+        {
+            this.Hide();
+            trayIcon.Visible = true;
+            trayIcon.ShowBalloonTip(1000, "HTKIS Server Manager", "Running in background.", ToolTipIcon.Info);
+        }
+    }
+
+    private void RestoreFromTray()
+    {
+        this.Show();
+        this.WindowState = FormWindowState.Normal;
+        trayIcon.Visible = false;
+        this.Activate(); // Bring to front
+    }
+
+    private void ExitApplication()
+    {
+        StopServer();
+        trayIcon.Visible = false;
+        Application.Exit();
+    }
+
     private void Form1_FormClosing(object sender, FormClosingEventArgs e)
     {
+        if (e.CloseReason == CloseReason.UserClosing)
+        {
+            // Optional: If user clicks X, ask or minimize? 
+            // For now, let's keep X as Exit, and Minimize (-) as Minimize to Tray
+            // But if you want X to minimize too, uncomment below:
+            /*
+            e.Cancel = true;
+            this.WindowState = FormWindowState.Minimized;
+            */
+        }
         StopServer();
     }
 }
